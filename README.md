@@ -88,9 +88,10 @@ dotnet build TaskPrioMemory.sln -c Release
 Or open `TaskPrioMemory.sln` in Visual Studio 2022 and press F5.
 
 CI (`.github/workflows/build.yml`) builds every push on `windows-latest` and
-uploads the compiled exe as an artifact. Pushing a `v*` tag (e.g. `v1.1.0`)
-also publishes a GitHub Release with `TaskPrioMemory.exe` attached, for a
-permanent download link.
+uploads the compiled exe as an artifact. Each new `<Version>` in the `.csproj`
+that reaches `main` is published once as a GitHub Release with
+`TaskPrioMemory.exe` and `SHA256SUMS.txt` attached, for a permanent download
+link.
 
 ## Project layout
 
