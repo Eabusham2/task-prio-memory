@@ -55,7 +55,13 @@ jobs:
         with:
           name: TaskPrioMemory
           path: publish
+      # Package managers (winget, Chocolatey, Scoop) check downloads against this.
+      - name: Write SHA256SUMS.txt
+        working-directory: publish
+        run: sha256sum TaskPrioMemory.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
-          files: publish/TaskPrioMemory.exe
+          files: |
+            publish/TaskPrioMemory.exe
+            publish/SHA256SUMS.txt
           generate_release_notes: true
